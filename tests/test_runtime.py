@@ -293,6 +293,39 @@ class RuntimeTests(unittest.TestCase):
         self.assertIn('\\u003c/script\\u003e', page)
         self.assertIn('id="pubdata">{}</script>', page)
 
+    def test_app_opens_with_non_utf8_default_encoding_without_changing_wardrobe(self):
+        read_text = Path.read_text
+
+        for encoding in ('ascii', 'cp1252'):
+            # Python on Windows can default to a legacy encoding. Emulate that
+            # default while leaving explicit per-file encodings untouched.
+            def legacy_read_text(path, *args, **kwargs):
+                if not args and kwargs.get('encoding') is None:
+                    kwargs['encoding'] = encoding
+                return read_text(path, *args, **kwargs)
+
+            for populated in (False, True):
+                with self.subTest(encoding=encoding, populated=populated):
+                    store = Store(self.root / (encoding + str(populated)))
+                    if populated:
+                        store.set_record('custom', 'unicode', {
+                            'name': 'Café 🌈', 'noPhoto': True})
+                    self.server = SimpleNamespace(
+                        host='127.0.0.1', password=None, store=store,
+                        token='test-token', server_address=('127.0.0.1', 6684),
+                        tickets={}, mutation_lock=threading.RLock())
+                    before = store.state()
+                    with patch.object(Path, 'read_text', legacy_read_text):
+                        status, body = self.call('GET', '/')
+                    self.assertEqual(status, 200, body[:200])
+                    self.assertEqual(self.response_headers['Content-Type'],
+                                     'text/html; charset=utf-8')
+                    page = body.decode('utf-8')
+                    self.assertIn('window.ClosetLintLocal=', page)
+                    self.assertIn('src="/runtime.js"', page)
+                    self.assertIn('Closet Lint', page)
+                    self.assertEqual(store.state(), before)
+
     def call(self, method, path, body=b'', headers=None):
         if not hasattr(self, 'server'):
             self.server = SimpleNamespace(host='127.0.0.1', password=None, store=self.store, token='test-token', server_address=('127.0.0.1', 6684), tickets={}, mutation_lock=threading.RLock())
