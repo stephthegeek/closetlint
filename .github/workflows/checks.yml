@@ -80,7 +80,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Install optional photo dependencies
-        run: python -m pip install --only-binary=:all: -r runtime/requirements-import.txt -r runtime/requirements-background.txt
+        run: >-
+          python -m pip install --only-binary=:all: -r runtime/requirements-import.txt -r runtime/requirements-background.txt
       - name: Verify native photo library imports
         run: python -c "import numpy, onnxruntime; from PIL import Image; onnxruntime.disable_telemetry_events(); print(numpy.__version__, onnxruntime.__version__, Image.__version__)"
       - name: Check synthetic photo processing
