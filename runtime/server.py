@@ -70,7 +70,7 @@ def render_app(store, token, *, thumbnails=False, catalog=None):
             photo_urls = catalog.refresh(state['base']['bundles'])
         except (OSError, ValueError):
             pass  # Keep the original bundle path usable if the cache is unavailable.
-    html = (ROOT / 'app/closet-lint.html').read_text()
+    html = (ROOT / 'app/closet-lint.html').read_text(encoding='utf-8')
     for key in ('catalog', 'tags', 'bundles', 'pubdata'):
         value = state['base'].get(key, {}) if key != 'pubdata' else {}
         if key == 'bundles' and photo_urls is not None:

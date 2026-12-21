@@ -1,3 +1,12 @@
+# Closet Lint 0.5.1 · 21 December 2026
+
+A startup correction and maintenance updates for the 0.5 release.
+
+- Fix startup when Python uses a legacy text encoding. A valid wardrobe could incorrectly show “The stored wardrobe or backup could not be read.” No data repair or migration is needed.
+- Update optional photo processing dependencies and browser, accessibility, and build tooling.
+
+Back up before updating, replace the app while keeping your existing data folder, and verify that your wardrobe and photos open normally.
+
 # Closet Lint 0.5.0 · 8 November 2026
 
 A new view of your wardrobe habits, short quizzes to explore your preferences, and easier ways to plan outfits and compare wishlist finds.
