@@ -44,6 +44,12 @@ Upstream projects and license information:
 
 CI uses pip-audit for optional Python dependency advisories and Gitleaks for source history secret scanning. Gitleaks is downloaded from its official release and checked against a pinned SHA-256. GitHub actions use full commit revisions. These tools are not part of the application runtime. Dependency audits report known advisories for the resolved graph, not a guarantee that all code is safe.
 
+### Temporary Pillow advisory exception
+
+On 24 December 2026, the project owner approved an audit exception only for [CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9). At review, Pillow 13.0.0 was the latest PyPI release and the advisory listed no patched version. The advisory requires explicit ImageMath integer division or modulo on attacker-controlled mode-I pixel data. Source review found no use of `ImageMath` or `_imagingmath` in the app runtime or tools. This assesses the current application's exposure; it does not mean Pillow is patched or safe in every use.
+
+CI ignores only this advisory and continues to fail on other advisories. Image validation and request security checks remain enforced. Re-evaluate this exception before introducing ImageMath or another processing path that reaches the affected arithmetic, and remove it when a fixed supported Pillow release becomes available. The exception permits the 0.5.2 release; it is not permission to suppress unrelated future findings.
+
 ## Optional dependency licenses
 
 These components are installed separately, not copied into the source tree:
