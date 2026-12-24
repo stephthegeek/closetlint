@@ -474,6 +474,30 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(self.call('GET', '/', headers={**navigation, 'Origin': 'https://other.example'})[0], 403)
         self.assertEqual(self.call('GET', '/', headers={**navigation, 'Sec-Fetch-Dest': 'image'})[0], 403)
 
+    def test_same_site_navigation_opens_only_the_app_document(self):
+        navigation = {'Sec-Fetch-Site': 'same-site', 'Sec-Fetch-Mode': 'navigate',
+                      'Sec-Fetch-Dest': 'document'}
+        before = self.store.state()
+        for path in ('/', '/?from=dashboard'):
+            with self.subTest(allowed_path=path):
+                self.assertEqual(self.call('GET', path, headers=navigation)[0], 200)
+        for site in ('same-site', 'cross-site'):
+            headers = {**navigation, 'Sec-Fetch-Site': site}
+            for path in ('/api/state', '/api/backup', '/_blob/' + PHOTO, '/runtime.js'):
+                with self.subTest(site=site, protected_path=path):
+                    self.assertEqual(self.call('GET', path, headers={
+                        **headers, 'X-ClosetLint-Token': 'test-token'})[0], 403)
+            for invalid in ({'Origin': 'https://home.example.com'},
+                            {'Sec-Fetch-Mode': 'cors'}, {'Sec-Fetch-Mode': ''},
+                            {'Sec-Fetch-Dest': 'image'}, {'Sec-Fetch-Dest': ''},
+                            {'Host': 'untrusted.example'}):
+                with self.subTest(site=site, invalid=invalid):
+                    self.assertEqual(self.call('GET', '/', headers={**headers, **invalid})[0], 403)
+            self.assertEqual(self.call('POST', '/', headers=headers)[0], 403)
+            self.assertEqual(self.call('PUT', '/api/doc/custom/new', b'{"name":"No"}',
+                                      {**headers, **{'X-ClosetLint-Token':'test-token'}})[0], 403)
+        self.assertEqual(self.store.state(), before)
+
     def test_lan_no_login_keeps_origin_and_api_token_checks(self):
         self.call('GET', '/')
         self.server.host = '10.0.0.20'

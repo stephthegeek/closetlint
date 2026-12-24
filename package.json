@@ -1,6 +1,6 @@
 {
   "name": "closet-lint",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "private": true,
   "description": "Personal wardrobe app with a local Python/SQLite runtime.",
   "scripts": {

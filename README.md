@@ -6,7 +6,7 @@ Closet Lint is a personal wardrobe app for shopping your closet like a store whe
 
 ![Closet Lint showing wardrobe photos and season, color, and aesthetic filters in the Soft Hardware dark theme.](docs/images/closet-lint-preview.png)
 
-> **Latest release: [Closet Lint 0.5.1](https://github.com/stephthegeek/closetlint/releases/tag/v0.5.1).** See the [release notes](docs/RELEASE-NOTES.md).
+> **Latest release: [Closet Lint 0.5.2](https://github.com/stephthegeek/closetlint/releases/tag/v0.5.2).** See the [release notes](docs/RELEASE-NOTES.md).
 
 ## What's included
 

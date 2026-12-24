@@ -1,3 +1,9 @@
+# Closet Lint 0.5.2 · 24 December 2026
+
+Fix opening Closet Lint through a dashboard link on a sibling subdomain. Top-level visits to the app now work for both same-site and cross-site navigation; protections on API requests, photos, origins and write tokens remain in place.
+
+Back up, replace the app while keeping your existing data folder, and verify that your wardrobe opens normally.
+
 # Closet Lint 0.5.1 · 21 December 2026
 
 A startup correction and maintenance updates for the 0.5 release.
