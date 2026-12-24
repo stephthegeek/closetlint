@@ -209,7 +209,7 @@ class Handler(BaseHTTPRequestHandler):
             # another origin. Only the app document may be opened this way;
             # API and photo requests still require a same-origin context.
             if not (self.command == 'GET' and urlsplit(self.path).path == '/'
-                    and site == 'cross-site' and origin is None
+                    and site in ('same-site', 'cross-site') and origin is None
                     and self.headers.get('Sec-Fetch-Mode') == 'navigate'
                     and self.headers.get('Sec-Fetch-Dest') == 'document'):
                 return False
